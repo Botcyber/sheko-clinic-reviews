@@ -96,6 +96,11 @@
   }
   .del:hover{background:var(--danger-soft);border-color:#e6b9b5}
   .del[disabled]{opacity:.5;cursor:default}
+  .confirm-box{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .confirm-q{font-size:12px;color:var(--muted)}
+  .del-yes{background:var(--danger);border-color:var(--danger);color:#fff}
+  .del-yes:hover{background:#8f1d17;border-color:#8f1d17}
+  .del-no{background:#fff}
   .empty{
     background:var(--card);border:1px dashed #d5e3e6;border-radius:14px;
     padding:28px 16px;text-align:center;color:var(--muted);font-size:14px;
@@ -392,34 +397,68 @@ const CONFIG = {
   }
 
   function deleteReview(review, rowEl, btn){
-    var ok = window.confirm("تحذف تقييم \"" + (review.name || "بدون اسم") + "\"؟ الحذف نهائي.");
-    if (!ok) return;
+    if (btn.dataset.armed === "1") return;
+    btn.dataset.armed = "1";
 
-    btn.disabled = true;
-    btn.textContent = "بيتحذف...";
+    var foot = btn.parentNode;
+    var box = document.createElement("span");
+    box.className = "confirm-box";
 
-    api("/rest/v1/reviews?id=eq." + encodeURIComponent(review.id), {
-      method: "DELETE",
-      headers: { "Prefer": "return=representation" }
-    })
-    .then(function(deleted){
-      if (!deleted || !deleted.length){
-        throw new Error("not_allowed");
-      }
-      rowEl.style.transition = "opacity .2s";
-      rowEl.style.opacity = "0";
-      setTimeout(function(){ rowEl.remove(); recalc(); }, 200);
-      toast("التقييم اتحذف.");
-    })
-    .catch(function(err){
-      console.error(err);
-      btn.disabled = false;
-      btn.textContent = "حذف التقييم";
-      if (err.message === "not_signed_in" || err.message === "not_allowed" || err.status === 401 || err.status === 403){
-        toast("الحذف مسموح لحساب الإدارة بس.", true);
-      } else {
-        toast("مش قادرين نحذف دلوقتي. جرّب تاني.", true);
-      }
+    var q = document.createElement("span");
+    q.className = "confirm-q";
+    q.textContent = "متأكد؟";
+
+    var yes = document.createElement("button");
+    yes.type = "button";
+    yes.className = "del del-yes";
+    yes.textContent = "احذف نهائي";
+
+    var no = document.createElement("button");
+    no.type = "button";
+    no.className = "del del-no";
+    no.textContent = "إلغاء";
+
+    box.appendChild(q);
+    box.appendChild(yes);
+    box.appendChild(no);
+    btn.style.display = "none";
+    foot.appendChild(box);
+
+    no.addEventListener("click", function(){
+      box.remove();
+      btn.style.display = "";
+      delete btn.dataset.armed;
+    });
+
+    yes.addEventListener("click", function(){
+      yes.disabled = true;
+      no.disabled = true;
+      yes.textContent = "بيتحذف...";
+
+      api("/rest/v1/reviews?id=eq." + encodeURIComponent(review.id), {
+        method: "DELETE",
+        headers: { "Prefer": "return=representation" }
+      })
+      .then(function(deleted){
+        if (!deleted || !deleted.length){
+          throw new Error("not_allowed");
+        }
+        rowEl.style.transition = "opacity .2s";
+        rowEl.style.opacity = "0";
+        setTimeout(function(){ rowEl.remove(); recalc(); }, 200);
+        toast("التقييم اتحذف.");
+      })
+      .catch(function(err){
+        console.error(err);
+        box.remove();
+        btn.style.display = "";
+        delete btn.dataset.armed;
+        if (err.message === "not_signed_in" || err.message === "not_allowed" || err.status === 401 || err.status === 403){
+          toast("الحذف مسموح لحساب الإدارة بس.", true);
+        } else {
+          toast("مش قادرين نحذف دلوقتي. جرّب تاني.", true);
+        }
+      });
     });
   }
 
