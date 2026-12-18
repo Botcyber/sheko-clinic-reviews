@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#0e7c86" />
-<title>تقييمات العيادة</title>
-<meta name="description" content="شاركنا تجربتك مع العيادة واقرأ تقييمات باقي المرضى." />
-<meta property="og:title" content="تقييمات العيادة" />
+<meta name="theme-color" content="#f4f9fd" />
+<title>11 Eleven DENTAL CLINIC — التقييمات</title>
+<meta name="description" content="تقييمات مرضى 11 Eleven DENTAL CLINIC — شاركنا تجربتك واقرأ تقييمات باقي المرضى." />
+<meta property="og:title" content="11 Eleven DENTAL CLINIC — التقييمات" />
 <meta property="og:description" content="شاركنا تجربتك واقرأ تقييمات باقي المرضى." />
 <meta property="og:type" content="website" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,213 +14,216 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --teal:#0e7c86;
-    --teal-dark:#0a5f67;
-    --teal-soft:#e6f4f5;
-    --ink:#16333a;
-    --muted:#6b8188;
-    --line:#e2ebed;
-    --bg:#f6fafb;
-    --card:#ffffff;
-    --gold:#f2b01e;
-    --gold-soft:#fdf3d9;
+    --blue:#1565c0;
+    --blue-2:#1976d2;
+    --blue-line:#64b5f6;
+    --ink:#1b263b;
+    --muted:#5b7186;
+    --bg:#f4f9fd;
+    --gold:#f5b301;
     --danger:#b3261e;
-    --radius:18px;
-    --shadow:0 6px 24px rgba(14,124,134,.08);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
   body{
     font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
-    background:var(--bg);color:var(--ink);line-height:1.7;
+    background:var(--bg);color:var(--ink);line-height:1.75;
     font-size:16px;-webkit-font-smoothing:antialiased;
+    min-height:100vh;position:relative;overflow-x:hidden;
+    padding:22px 16px 40px;
   }
-  .wrap{max-width:640px;margin:0 auto;padding:0 16px 48px}
 
-  /* ---------- cover ---------- */
-  .cover{position:relative;height:190px;overflow:hidden;background:linear-gradient(135deg,#0e7c86,#19a6a0 60%,#7fd4cf)}
-  .cover img{width:100%;height:100%;object-fit:cover;display:block}
-  .cover-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;color:rgba(255,255,255,.92)}
-  .cover-ph svg{width:54px;height:54px;opacity:.95}
-  .cover-ph span{font-size:12px;letter-spacing:.4px;opacity:.85}
-  .cover-fade{position:absolute;inset:auto 0 0 0;height:70px;background:linear-gradient(to top,rgba(0,0,0,.28),transparent)}
+  /* ---------- العلامة المائية: رقم 11 ورا الفورم ---------- */
+  .bg-mark{
+    position:fixed;inset:0;z-index:0;
+    display:flex;align-items:center;justify-content:center;
+    pointer-events:none;user-select:none;overflow:hidden;
+  }
+  .bg-mark .mark-text{
+    font-family:"Cairo",sans-serif;
+    font-weight:800;line-height:.78;letter-spacing:-.07em;
+    font-size:min(84vw,540px);
+    color:rgba(25,118,210,.085);
+    transform:translateY(-2vh);
+  }
+  .bg-mark img{width:min(88vw,560px);height:auto;opacity:.10;filter:grayscale(1)}
 
-  /* ---------- header ---------- */
-  .head{margin-top:-46px;position:relative;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 18px 16px;text-align:center}
-  .logo{width:56px;height:56px;border-radius:16px;background:var(--teal-soft);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;color:var(--teal)}
-  .logo svg{width:30px;height:30px}
-  .head h1{font-size:20px;margin:0 0 4px;font-weight:800;letter-spacing:-.2px}
-  .head p{margin:0;color:var(--muted);font-size:13.5px}
-  .head .meta{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin-top:10px;font-size:12.5px;color:var(--muted)}
-  .head .meta a{color:var(--teal);text-decoration:none;font-weight:600}
+  .container{position:relative;z-index:1;max-width:560px;margin:0 auto}
 
-  /* ---------- average ---------- */
-  .avg{margin-top:14px;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;display:flex;align-items:center;gap:16px}
-  .avg-num{font-size:40px;font-weight:800;line-height:1;color:var(--teal);min-width:74px;text-align:center}
-  .avg-num small{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-top:4px;letter-spacing:.2px}
-  .avg-side{flex:1;min-width:0}
-  .stars-view{display:inline-flex;gap:3px;direction:ltr;vertical-align:middle}
-  .stars-view svg{width:19px;height:19px}
-  .avg-side .count{font-size:12.5px;color:var(--muted);margin-top:2px}
-  .bars{display:flex;flex-direction:column;gap:3px;margin-top:8px}
-  .bar{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
-  .bar-track{flex:1;height:6px;border-radius:99px;background:#eef4f5;overflow:hidden}
-  .bar-fill{height:100%;background:var(--gold);border-radius:99px;transition:width .4s ease}
-  .bar i{font-style:normal;width:26px;text-align:left;direction:ltr}
+  /* ---------- الهيدر ---------- */
+  .clinic-header{
+    text-align:center;padding-bottom:16px;margin-bottom:2px;
+    border-bottom:1.5px solid rgba(25,118,210,.22);
+  }
+  .clinic-brand{
+    margin:0 0 12px;font-size:clamp(20px,5.8vw,27px);font-weight:800;
+    color:var(--blue);letter-spacing:.6px;line-height:1.35;
+    text-shadow:0 0 10px rgba(66,165,245,.42),0 0 26px rgba(25,118,210,.26);
+  }
+  .clinic-address{
+    margin:0 0 6px;font-size:14.5px;font-weight:600;color:#37474f;
+    line-height:1.8;
+  }
+  .clinic-phone{
+    display:inline-block;font-size:15px;font-weight:700;color:var(--blue);
+    text-decoration:none;direction:ltr;
+  }
+  .clinic-phone:hover{text-decoration:underline}
 
-  /* ---------- form ---------- */
-  .card{margin-top:16px;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
-  .card h2{font-size:16.5px;margin:0 0 2px;font-weight:800}
-  .card .sub{margin:0 0 14px;font-size:12.5px;color:var(--muted)}
-  label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
+  /* ---------- الفورم ---------- */
+  form{margin-top:2px}
+  label{display:block;font-weight:700;color:var(--ink);margin:20px 0 8px;font-size:15px}
   input[type=text],textarea{
-    width:100%;border:1.5px solid var(--line);background:#fbfdfd;border-radius:14px;
-    padding:13px 14px;font-family:inherit;font-size:15px;color:var(--ink);
-    outline:none;transition:border-color .15s,background .15s;
+    width:100%;padding:13px 15px;border-radius:10px;
+    border:1.8px solid var(--blue-line);
+    background:rgba(255,255,255,.72);
+    font-family:inherit;font-size:16px;color:var(--ink);
+    transition:border-color .25s,box-shadow .25s,background .25s;
+    resize:vertical;
   }
-  input[type=text]:focus,textarea:focus{border-color:var(--teal);background:#fff;box-shadow:0 0 0 3px rgba(14,124,134,.10)}
-  textarea{min-height:104px;resize:vertical;line-height:1.6}
-  .hint{font-size:11.5px;color:var(--muted);margin-top:5px}
-  .err{font-size:12.5px;color:var(--danger);margin-top:6px;display:none}
+  input[type=text]::placeholder,textarea::placeholder{color:#8aa2b8}
+  input[type=text]:focus,textarea:focus{
+    outline:none;background:#fff;border-color:var(--blue-2);
+    box-shadow:0 0 8px rgba(144,202,249,.65);
+  }
+  textarea{min-height:120px;line-height:1.7}
+
+  .stars{display:flex;justify-content:center;gap:6px;margin:8px 0 2px;direction:ltr}
+  .star-btn{
+    background:none;border:0;padding:2px 4px;min-width:48px;min-height:52px;
+    font-family:inherit;font-size:36px;line-height:1;cursor:pointer;
+    color:#c8d8e8;transition:color .15s,transform .12s,text-shadow .2s;
+  }
+  .star-btn.on{color:var(--gold);text-shadow:0 0 12px rgba(245,179,1,.45)}
+  .star-btn:active{transform:scale(.88)}
+  .stars-hint{text-align:center;font-size:12.5px;font-weight:600;color:var(--muted);min-height:21px}
+
+  .hint{font-size:11.5px;color:var(--muted);margin-top:6px}
+  .err{font-size:13px;color:var(--danger);margin-top:8px;display:none}
   .err.on{display:block}
 
-  /* star picker */
-  .stars-pick{display:flex;direction:ltr;justify-content:space-between;gap:6px;margin-top:4px}
-  .star-btn{
-    flex:1;min-height:56px;border:1.5px solid var(--line);background:#fbfdfd;border-radius:14px;
-    display:flex;align-items:center;justify-content:center;cursor:pointer;
-    transition:transform .12s,background .15s,border-color .15s;
-  }
-  .star-btn:active{transform:scale(.94)}
-  .star-btn svg{width:30px;height:30px;fill:#d6e2e4;transition:fill .15s}
-  .star-btn.on{border-color:var(--gold);background:var(--gold-soft)}
-  .star-btn.on svg{fill:var(--gold)}
-  .stars-label{text-align:center;font-size:12.5px;color:var(--muted);margin-top:8px;min-height:19px;font-weight:600}
-
+  .actions{display:flex;justify-content:flex-start;margin-top:20px}
   .submit{
-    width:100%;margin-top:18px;border:0;border-radius:14px;background:var(--teal);color:#fff;
-    font-family:inherit;font-size:16px;font-weight:700;padding:15px;cursor:pointer;
-    box-shadow:0 6px 18px rgba(14,124,134,.28);transition:background .15s,transform .12s;
+    background:var(--blue-2);color:#fff;font-weight:700;border:0;border-radius:12px;
+    padding:15px 34px;font-size:16px;font-family:inherit;cursor:pointer;
+    box-shadow:0 5px 14px rgba(25,118,210,.3);
+    transition:background .2s,transform .12s,box-shadow .2s;
   }
-  .submit:active{transform:scale(.985)}
+  .submit:hover{background:#115293;box-shadow:0 8px 20px rgba(17,82,147,.34)}
+  .submit:active{transform:translateY(1px)}
   .submit:disabled{opacity:.6;cursor:default;box-shadow:none}
-  .submit.teal-dark{background:var(--teal-dark)}
-  .note{font-size:11.5px;color:var(--muted);text-align:center;margin:10px 0 0}
+  .note{font-size:11.5px;color:var(--muted);margin:10px 0 0}
 
-  /* ---------- list ---------- */
-  .list-head{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 10px}
-  .list-head h2{font-size:16.5px;margin:0;font-weight:800}
-  .list-head span{font-size:12.5px;color:var(--muted)}
-  .review{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:15px 16px;margin-bottom:10px;border:1px solid #eef4f5}
-  .review-top{display:flex;align-items:center;gap:10px;margin-bottom:6px}
-  .avatar{width:36px;height:36px;border-radius:50%;background:var(--teal-soft);color:var(--teal-dark);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;flex:none}
-  .who{flex:1;min-width:0}
-  .who b{display:block;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .who time{font-size:11px;color:var(--muted)}
-  .review .stars-view svg{width:15px;height:15px}
-  .review p{margin:2px 0 0;font-size:14.5px;color:#254a52;white-space:pre-wrap;word-break:break-word}
-  .empty{text-align:center;padding:34px 18px;color:var(--muted);font-size:13.5px;background:var(--card);border-radius:16px;box-shadow:var(--shadow)}
-  .empty svg{width:34px;height:34px;fill:#cfe0e2;display:block;margin:0 auto 8px}
+  /* ---------- التقييمات ---------- */
+  .section{margin-top:42px}
+  .section h2{
+    text-align:center;color:var(--blue-2);font-size:18px;font-weight:800;
+    margin:0 0 4px;letter-spacing:.3px;
+  }
+  .rating-summary{
+    margin:14px 0 18px;padding:12px 2px;
+    border-top:1.5px solid rgba(25,118,210,.25);
+    border-bottom:1.5px solid rgba(25,118,210,.25);
+    display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;
+  }
+  .avg-num{font-size:30px;font-weight:800;color:var(--blue);line-height:1}
+  .avg-num small{font-size:12px;font-weight:600;color:var(--muted);margin-inline-start:2px}
+  .summary-stars{font-size:17px;color:var(--gold);direction:ltr;letter-spacing:1px}
+  .summary-stars .dim{color:#cfdded}
+  .summary-count{font-size:13px;font-weight:600;color:var(--muted)}
 
-  .skel{height:78px;border-radius:16px;background:linear-gradient(90deg,#eef4f5,#f7fbfb,#eef4f5);background-size:200% 100%;animation:sh 1.2s infinite;margin-bottom:10px}
+  .review{
+    background:rgba(255,255,255,.74);
+    border-inline-end:4px solid var(--blue-2);
+    border-radius:10px;padding:12px 14px;margin-bottom:14px;
+  }
+  .review-top{display:flex;align-items:center;gap:10px}
+  .review-name{font-weight:700;font-size:14.5px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .review-stars{font-size:15px;color:var(--gold);direction:ltr;letter-spacing:1px;flex:none}
+  .review-stars .dim{color:#cfdded}
+  .review p{margin:6px 0 0;font-size:14.5px;color:#1c252c;white-space:pre-wrap;word-break:break-word}
+  .review time{display:block;font-size:11.5px;color:#7c93a8;margin-top:6px}
+
+  .empty{text-align:center;color:var(--muted);font-size:14px;padding:28px 12px}
+  .skel{height:74px;border-radius:10px;background:linear-gradient(90deg,#eaf2fa,#f7fbff,#eaf2fa);background-size:200% 100%;animation:sh 1.2s infinite;margin-bottom:12px}
   @keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
 
   .toast{
-    position:fixed;inset:auto 16px 20px 16px;max-width:608px;margin:0 auto;
-    background:#124d54;color:#fff;padding:13px 16px;border-radius:14px;font-size:14px;
+    position:fixed;inset:auto 16px 20px 16px;max-width:528px;margin:0 auto;
+    background:#12405f;color:#fff;padding:13px 16px;border-radius:12px;font-size:14px;
     box-shadow:0 10px 30px rgba(0,0,0,.2);opacity:0;transform:translateY(14px);
-    transition:opacity .25s,transform .25s;pointer-events:none;z-index:20;text-align:center;
+    transition:opacity .25s,transform .25s;pointer-events:none;z-index:30;text-align:center;
   }
   .toast.on{opacity:1;transform:translateY(0)}
   .toast.bad{background:#8c1d18}
 
-  footer{text-align:center;font-size:11.5px;color:#9bb0b5;margin-top:26px}
-  footer .admin-link{display:inline-block;margin-inline-start:6px;color:#9bb0b5;text-decoration:none;border-bottom:1px dotted #c3d3d7}
-  @media (min-width:520px){ .cover{height:230px} .head h1{font-size:22px} }
+  footer{text-align:center;font-size:11.5px;color:#93a9bd;margin-top:30px}
+  footer a{color:#93a9bd;text-decoration:none;border-bottom:1px dotted #b9cbdb;margin-inline-start:6px}
+
+  @media (min-width:560px){
+    .clinic-brand{font-size:29px}
+  }
 </style>
 </head>
 <body>
 
-<!-- ============================================================================
-     ✏️  عدّل من هنا فقط — كل بيانات العيادة في مكان واحد
-     Edit ONLY this block: clinic details + connection keys
-     ============================================================================ -->
-<script>
-const CONFIG = {
-  clinicName:  "عيادة الأسنان",                 // اسم العيادة (placeholder — هيتبدل)
-  tagline:     "رعاية أسنان هادئة ومريحة لكل العيلة",
-  coverImage:  "",                              // رابط صورة الغلاف — سيبه فاضي = صورة مؤقتة
-  doctorName:  "",                              // مثال: د. أحمد سامي
-  phone:       "",                              // مثال: 01000000000
-  whatsapp:    "",                              // رقم واتساب للتواصل (اختياري)
-  address:     "",                              // العنوان
-  hours:       "",                              // مواعيد العمل
-  pageTitle:   "تقييمات العيادة",
+<!-- العلامة المائية: رقم 11 (بتتبدل بصورة لوجو من CONFIG.logoImage) -->
+<div class="bg-mark" id="bgMark" aria-hidden="true"><span class="mark-text">11</span></div>
 
-  // اتصال قاعدة البيانات (متظبط وجاهز — مش محتاج تغييره)
-  supabaseUrl: "https://bksjbcgqoikpxelfonny.supabase.co",
-  supabaseKey: "sb_publishable_bUSfq6_YU-XXv_RH_GNPjQ_2le0VLVR"
-};
-</script>
-<!-- ========================================================================== -->
+<div class="container">
 
-<div class="cover" id="cover">
-  <div class="cover-ph" id="coverPh">
-    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C9.5 2 8.6 3 7 3 5 3 3.5 4.6 3.5 7c0 2 .5 3.2 1 5 .4 1.5.6 3.4.9 5.5.2 1.6.6 4 2 4 1.6 0 1.5-2.6 1.8-4.4.2-1.4.6-2.6 1.8-2.6s1.6 1.2 1.8 2.6c.3 1.8.2 4.4 1.8 4.4 1.4 0 1.8-2.4 2-4 .3-2.1.5-4 .9-5.5.5-1.8 1-3 1-5 0-2.4-1.5-4-3.5-4-1.6 0-2.5-1-5-1z"/></svg>
-    <span>صورة العيادة</span>
-  </div>
-  <img id="coverImg" alt="" style="display:none" />
-  <div class="cover-fade"></div>
-</div>
+  <!-- ============================================================================
+       ✏️  عدّل من هنا فقط — بيانات العيادة في مكان واحد
+       Edit ONLY this block: clinic details + connection keys
+       ============================================================================ -->
+  <script>
+  const CONFIG = {
+    clinicName: "11 Eleven DENTAL CLINIC",
+    address:    "8 شارع جامعه الدول قبل فندق نبيله جمب صالون سيد الصغير",
+    phone:      "+20 155 499 9954",   // بيتعرض زي ما هو، واللينك بيتظبط لوحده
+    logoImage:  "",                   // حط رابط صورة اللوجو هنا وهو هينزل مكان رقم 11 في الخلفية
+    pageTitle:  "11 Eleven DENTAL CLINIC — التقييمات",
 
-<div class="wrap">
-  <header class="head">
-    <div class="logo">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C9.5 2 8.6 3 7 3 5 3 3.5 4.6 3.5 7c0 2 .5 3.2 1 5 .4 1.5.6 3.4.9 5.5.2 1.6.6 4 2 4 1.6 0 1.5-2.6 1.8-4.4.2-1.4.6-2.6 1.8-2.6s1.6 1.2 1.8 2.6c.3 1.8.2 4.4 1.8 4.4 1.4 0 1.8-2.4 2-4 .3-2.1.5-4 .9-5.5.5-1.8 1-3 1-5 0-2.4-1.5-4-3.5-4-1.6 0-2.5-1-5-1z"/></svg>
-    </div>
-    <h1 id="clinicName">عيادة الأسنان</h1>
-    <p id="tagline">رعاية أسنان هادئة ومريحة لكل العيلة</p>
-    <div class="meta" id="meta"></div>
+    // اتصال قاعدة البيانات (متظبط وجاهز — مش محتاج تغييره)
+    supabaseUrl: "https://bksjbcgqoikpxelfonny.supabase.co",
+    supabaseKey: "sb_publishable_bUSfq6_YU-XXv_RH_GNPjQ_2le0VLVR"
+  };
+  </script>
+  <!-- ========================================================================== -->
+
+  <header class="clinic-header">
+    <h1 class="clinic-brand" id="clinicName">11 Eleven DENTAL CLINIC</h1>
+    <p class="clinic-address" id="clinicAddress"></p>
+    <a class="clinic-phone" id="clinicPhone" href="#"></a>
   </header>
 
-  <section class="avg" aria-label="متوسط التقييم">
-    <div class="avg-num" id="avgNum">—<small>من 5</small></div>
-    <div class="avg-side">
-      <div class="stars-view" id="avgStars" aria-hidden="true"></div>
-      <div class="count" id="avgCount">لسه مفيش تقييمات</div>
-      <div class="bars" id="bars"></div>
-    </div>
-  </section>
+  <form id="reviewForm" novalidate>
+    <label for="name">الاسم:</label>
+    <input id="name" name="name" type="text" inputmode="text" autocomplete="name" maxlength="60" placeholder="اكتب اسمك هنا..." />
 
-  <section class="card" id="formCard">
-    <h2>شاركنا تجربتك</h2>
-    <p class="sub">تقييمك بيساعد غيرك ويخلينا نتحسن. دقيقة واحدة بس.</p>
+    <label id="starsLabel">اختر عدد النجوم:</label>
+    <div class="stars" id="starsPick" role="radiogroup" aria-labelledby="starsLabel"></div>
+    <div class="stars-hint" id="starsHint"></div>
 
-    <form id="reviewForm" novalidate>
-      <label for="name">اسمك</label>
-      <input id="name" name="name" type="text" inputmode="text" autocomplete="name" maxlength="60" placeholder="مثال: محمد ع." />
+    <label for="comment">التعليق:</label>
+    <textarea id="comment" name="comment" maxlength="1000" rows="4" placeholder="اكتب تعليقك هنا..."></textarea>
+    <div class="hint"><span id="charCount">0</span> / 1000 حرف</div>
 
-      <label>تقييمك</label>
-      <div class="stars-pick" id="starsPick" role="radiogroup" aria-label="عدد النجوم من 1 إلى 5"></div>
-      <div class="stars-label" id="starsLabel"></div>
+    <div class="err" id="formErr"></div>
 
-      <label for="comment">تعليقك</label>
-      <textarea id="comment" name="comment" maxlength="1000" placeholder="اكتب رأيك في العيادة، المعاملة، النضافة، أو أي حاجة تحب تقولها..."></textarea>
-      <div class="hint"><span id="charCount">0</span> / 1000 حرف</div>
-
-      <div class="err" id="formErr"></div>
+    <div class="actions">
       <button class="submit" id="submitBtn" type="submit">إرسال التقييم</button>
-      <p class="note">التقييم بيتنشر باسمك على الصفحة وبيظهر لكل الزوار.</p>
-    </form>
+    </div>
+    <p class="note">التقييم بيتنشر باسمك على الصفحة وبيظهر لكل الزوار.</p>
+  </form>
+
+  <section class="section">
+    <h2>⭐ تقييمات المرضى</h2>
+    <div class="rating-summary" id="summary" style="display:none"></div>
+    <div id="list" aria-live="polite"></div>
   </section>
 
-  <div class="list-head">
-    <h2>تقييمات المرضى</h2>
-    <span id="listCount"></span>
-  </div>
-  <div id="list" aria-live="polite"></div>
-
-  <footer>كل التقييمات حقيقية ومكتوبة من زوار الصفحة. <a class="admin-link" href="admin.html" rel="nofollow">لوحة الإدارة</a></footer>
+  <footer>كل التقييمات حقيقية ومكتوبة من زوار الصفحة. <a href="admin.html" rel="nofollow">لوحة الإدارة</a></footer>
 </div>
 
 <div class="toast" id="toast" role="status"></div>
@@ -233,52 +236,50 @@ const CONFIG = {
   var SB_KEY = CONFIG.supabaseKey;
   var STAR_LABELS = ["", "سيء", "مقبول", "كويس", "جيد جدًا", "ممتاز"];
 
-  /* ---------- header / cover from CONFIG ---------- */
-  document.title = CONFIG.pageTitle || CONFIG.clinicName || document.title;
-  document.getElementById("clinicName").textContent = CONFIG.clinicName || "عيادة الأسنان";
-  document.getElementById("tagline").textContent = CONFIG.tagline || "";
-
-  if (CONFIG.coverImage) {
-    var ci = document.getElementById("coverImg");
-    ci.src = CONFIG.coverImage;
-    ci.alt = CONFIG.clinicName || "";
-    ci.style.display = "block";
-    ci.onload = function(){ document.getElementById("coverPh").style.display = "none"; };
-  }
-
-  (function meta(){
-    var box = document.getElementById("meta"), bits = [];
-    if (CONFIG.doctorName) bits.push("<span>👩‍⚕️ " + esc(CONFIG.doctorName) + "</span>");
-    if (CONFIG.address)    bits.push("<span>📍 " + esc(CONFIG.address) + "</span>");
-    if (CONFIG.hours)      bits.push("<span>🕘 " + esc(CONFIG.hours) + "</span>");
-    if (CONFIG.phone)      bits.push('<a href="tel:' + esc(CONFIG.phone) + '">📞 ' + esc(CONFIG.phone) + "</a>");
-    if (CONFIG.whatsapp)   bits.push('<a href="https://wa.me/' + esc(CONFIG.whatsapp.replace(/[^0-9]/g,"")) + '" rel="noopener">💬 واتساب</a>');
-    box.innerHTML = bits.join("");
-    box.style.display = bits.length ? "flex" : "none";
-  })();
-
   function esc(s){
     return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
       return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
     });
   }
 
-  /* ---------- stars ---------- */
-  var STAR_PATH = "M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.5L12 17.5 6.2 20.5l1.1-6.5-4.7-4.6 6.5-.95z";
-  function starSvg(fill){
-    return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + STAR_PATH + '"/></svg>';
-  }
-  function starsView(n){
-    var h = "";
-    for (var i = 1; i <= 5; i++){
-      h += '<svg viewBox="0 0 24 24" aria-hidden="true" style="fill:' + (i <= Math.round(n) ? "var(--gold)" : "#dbe7e9") + '"><path d="' + STAR_PATH + '"/></svg>';
-    }
-    return h;
+  /* ---------- هيدر العيادة ---------- */
+  document.title = CONFIG.pageTitle || CONFIG.clinicName || document.title;
+  document.getElementById("clinicName").textContent = CONFIG.clinicName || "";
+
+  var addrEl = document.getElementById("clinicAddress");
+  if (CONFIG.address){
+    addrEl.textContent = "📍 " + CONFIG.address;
+  } else {
+    addrEl.style.display = "none";
   }
 
+  var phoneEl = document.getElementById("clinicPhone");
+  if (CONFIG.phone){
+    phoneEl.textContent = "📞 " + CONFIG.phone;
+    phoneEl.href = "tel:" + String(CONFIG.phone).replace(/[^0-9+]/g, "");
+  } else {
+    phoneEl.style.display = "none";
+  }
+
+  /* ---------- العلامة المائية ---------- */
+  if (CONFIG.logoImage){
+    var mark = document.getElementById("bgMark");
+    mark.innerHTML = "";
+    var mi = document.createElement("img");
+    mi.src = CONFIG.logoImage;
+    mi.alt = "";
+    mark.appendChild(mi);
+  }
+
+  /* ---------- النجوم ---------- */
   var picked = 0;
   var pickBox = document.getElementById("starsPick");
-  var starsLabel = document.getElementById("starsLabel");
+  var starsHint = document.getElementById("starsHint");
+
+  function starChar(){
+    return "★";
+  }
+
   for (var i = 1; i <= 5; i++){
     (function(v){
       var b = document.createElement("button");
@@ -288,11 +289,12 @@ const CONFIG = {
       b.setAttribute("aria-checked", "false");
       b.setAttribute("aria-label", v + " من 5 — " + STAR_LABELS[v]);
       b.dataset.v = v;
-      b.innerHTML = starSvg();
+      b.textContent = starChar();
       b.addEventListener("click", function(){ setStars(v); });
       pickBox.appendChild(b);
     })(i);
   }
+
   function setStars(v){
     picked = v;
     Array.prototype.forEach.call(pickBox.children, function(b){
@@ -300,15 +302,15 @@ const CONFIG = {
       b.classList.toggle("on", on);
       b.setAttribute("aria-checked", String(Number(b.dataset.v) === v));
     });
-    starsLabel.textContent = v ? STAR_LABELS[v] + " — " + v + " من 5" : "";
+    starsHint.textContent = v ? STAR_LABELS[v] + " — " + v + " من 5" : "";
   }
 
-  /* ---------- char counter ---------- */
+  /* ---------- عداد الحروف ---------- */
   var commentEl = document.getElementById("comment");
   var charCount = document.getElementById("charCount");
   commentEl.addEventListener("input", function(){ charCount.textContent = commentEl.value.length; });
 
-  /* ---------- api ---------- */
+  /* ---------- قاعدة البيانات ---------- */
   var headers = {
     "apikey": SB_KEY,
     "Authorization": "Bearer " + SB_KEY,
@@ -321,6 +323,15 @@ const CONFIG = {
         if (!r.ok) return r.text().then(function(t){ throw new Error("GET " + r.status + " " + t); });
         return r.json();
       });
+  }
+
+  function starsHtml(n){
+    n = Math.max(0, Math.min(5, Math.round(Number(n) || 0)));
+    var h = "";
+    for (var i = 1; i <= 5; i++){
+      h += i <= n ? "★" : '<span class="dim">★</span>';
+    }
+    return h;
   }
 
   function loadReviews(){
@@ -336,44 +347,36 @@ const CONFIG = {
 
   function render(rows){
     var list = document.getElementById("list");
-    document.getElementById("listCount").textContent = rows.length ? rows.length + " تقييم" : "";
-    document.getElementById("avgCount").textContent = rows.length
-      ? "من " + rows.length + " تقييم"
-      : "لسه مفيش تقييمات — كن أول واحد";
+    var summary = document.getElementById("summary");
 
-    var avg = 0;
     if (rows.length){
-      var sum = 0, counts = [0,0,0,0,0];
-      rows.forEach(function(r){ sum += r.stars; counts[r.stars - 1]++; });
-      avg = sum / rows.length;
-      document.getElementById("avgNum").innerHTML = avg.toFixed(1).replace(".0", "") + "<small>من 5</small>";
-      document.getElementById("avgStars").innerHTML = starsView(avg);
-      var bars = "";
-      for (var s = 5; s >= 1; s--){
-        var pct = rows.length ? Math.round(counts[s-1] / rows.length * 100) : 0;
-        bars += '<div class="bar"><i>' + s + '★</i><div class="bar-track"><div class="bar-fill" style="width:' + pct + '%"></div></div></div>';
-      }
-      document.getElementById("bars").innerHTML = bars;
+      var sum = 0;
+      rows.forEach(function(r){ sum += Number(r.stars) || 0; });
+      var avg = sum / rows.length;
+      summary.style.display = "flex";
+      summary.innerHTML =
+        '<div class="avg-num">' + avg.toFixed(1) + '<small>من 5</small></div>' +
+        '<div class="summary-stars">' + starsHtml(avg) + '</div>' +
+        '<div class="summary-count">' + rows.length + ' تقييم</div>';
     } else {
-      document.getElementById("avgNum").innerHTML = '<span style="font-size:15px;color:#9bb0b5;font-weight:700;line-height:1.3">جديد</span>';
-      document.getElementById("avgStars").innerHTML = starsView(0);
-      document.getElementById("bars").innerHTML = "";
+      summary.style.display = "none";
+      summary.innerHTML = "";
     }
 
     if (!rows.length){
-      list.innerHTML = '<div class="empty"><svg viewBox="0 0 24 24"><path d="' + STAR_PATH + '"/></svg>لسه مفيش تقييمات. أول تقييم هيظهر هنا فورًا.</div>';
+      list.innerHTML = '<div class="empty">لا توجد تقييمات بعد.</div>';
       return;
     }
+
     var html = "";
     rows.forEach(function(r){
-      var initial = (r.name || "؟").trim().charAt(0);
       html += '<article class="review">' +
         '<div class="review-top">' +
-          '<div class="avatar">' + esc(initial) + '</div>' +
-          '<div class="who"><b>' + esc(r.name) + '</b><time datetime="' + esc(r.created_at) + '">' + esc(relTime(r.created_at)) + '</time></div>' +
-          '<div class="stars-view">' + starsView(r.stars) + '</div>' +
+          '<div class="review-name">' + esc(r.name) + '</div>' +
+          '<div class="review-stars">' + starsHtml(r.stars) + '</div>' +
         '</div>' +
         '<p>' + esc(r.comment) + '</p>' +
+        '<time datetime="' + esc(r.created_at) + '">' + esc(relTime(r.created_at)) + '</time>' +
       '</article>';
     });
     list.innerHTML = html;
@@ -395,7 +398,7 @@ const CONFIG = {
     }
   }
 
-  /* ---------- submit ---------- */
+  /* ---------- الإرسال ---------- */
   var form = document.getElementById("reviewForm");
   var btn = document.getElementById("submitBtn");
   var formErr = document.getElementById("formErr");
