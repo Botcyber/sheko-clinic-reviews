@@ -58,6 +58,7 @@
   .clinic-brand{
     margin:0 0 12px;font-size:clamp(20px,5.8vw,27px);font-weight:800;
     color:var(--blue);letter-spacing:.6px;line-height:1.35;
+    direction:ltr;unicode-bidi:isolate;text-align:center;
     text-shadow:0 0 10px rgba(66,165,245,.42),0 0 26px rgba(25,118,210,.26);
   }
   .clinic-address{
@@ -91,8 +92,8 @@
   .stars{display:flex;justify-content:center;gap:6px;margin:8px 0 2px;direction:ltr}
   .star-btn{
     background:none;border:0;padding:2px 4px;min-width:48px;min-height:52px;
-    font-family:inherit;font-size:36px;line-height:1;cursor:pointer;
-    color:#c8d8e8;transition:color .15s,transform .12s,text-shadow .2s;
+    font-family:inherit;font-size:38px;line-height:1;cursor:pointer;
+    color:#b9cee2;transition:color .15s,transform .12s,text-shadow .2s;
   }
   .star-btn.on{color:var(--gold);text-shadow:0 0 12px rgba(245,179,1,.45)}
   .star-btn:active{transform:scale(.88)}
@@ -207,7 +208,7 @@
 
     <label for="comment">التعليق:</label>
     <textarea id="comment" name="comment" maxlength="1000" rows="4" placeholder="اكتب تعليقك هنا..."></textarea>
-    <div class="hint"><span id="charCount">0</span> / 1000 حرف</div>
+    <div class="hint"><bdi dir="ltr"><span id="charCount">0</span> / 1000</bdi> حرف</div>
 
     <div class="err" id="formErr"></div>
 
